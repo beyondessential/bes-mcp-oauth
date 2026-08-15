@@ -1,0 +1,20 @@
+[project]
+name = "bes-mcp-oauth"
+version = "0.1.0"
+description = "Shared Google OAuth proxy (DCR) for BES MCP servers over HTTP transport"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    # The proxy targets the mcp 1.x FastMCP auth-provider API.
+    # 2.x removed mcp.server.fastmcp (breaking) — keep the <2 cap, matching
+    # github-repo-rag, so every consumer resolves a compatible SDK.
+    "mcp>=1.0.0,<2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bes_mcp_oauth*"]
